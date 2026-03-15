@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИИ-ролики за 3 дня</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Mulish:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #10101a;
+    --accent: #c8f043;
+    --accent2: #7b5ea7;
+    --text: #f0ede6;
+    --muted: #7a7882;
+    --card: #14141f;
+    --border: rgba(200,240,67,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Mulish', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* GLOW BLOBS */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blob-1 {
+    width: 600px; height: 600px;
+    background: var(--accent);
+    top: -200px; right: -200px;
+  }
+  .blob-2 {
+    width: 400px; height: 400px;
+    background: var(--accent2);
+    bottom: 0; left: -100px;
+  }
+
+  .hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tag {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(36px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: #b0aabc;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-main {
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 18px 36px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,240,67,0.3);
+  }
+
+  .price-badge {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text);
+  }
+  .price-badge span {
+    font-family: 'Mulish', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* STATS */
+  .stats {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 24px;
+  }
+
+  .stats-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 80px 24px;
+  }
+
+  .section-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  /* PAIN */
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .pain-list li .icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* FOR WHO */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 540px) {
+    .audience-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr; }
+  }
+
+  .audience-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+  }
+
+  .audience-card .who {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .audience-card p {
+    font-size: 14px;
+    color: #8a8494;
+    line-height: 1.6;
+  }
+
+  /* PROGRAM */
+  .program-days {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .day-card.open {
+    border-color: var(--accent);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+  }
+
+  .day-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent);
+    opacity: 0.3;
+    flex-shrink: 0;
+    min-width: 36px;
+  }
+
+  .day-card.open .day-num { opacity: 1; }
+
+  .day-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .day-arrow {
+    color: var(--accent);
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .day-card.open .day-arrow { transform: rotate(180deg); }
+
+  .day-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .day-body-inner {
+    padding: 0 28px 28px 84px;
+  }
+
+  .day-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .day-body ul li {
+    font-size: 14px;
+    color: #9991a8;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+  }
+
+  .day-body ul li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* WHAT YOU GET */
+  .gets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 540px) { .gets-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .team-grid { grid-template-columns: 1fr !important; } }
+
+  .get-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 6px;
+  }
+
+  .get-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .get-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .get-text span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* RESULT */
+  .result-block {
+    background: linear-gradient(135deg, rgba(200,240,67,0.07) 0%, rgba(123,94,167,0.07) 100%);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-block::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: var(--accent);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.08;
+  }
+
+  .result-block h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(20px, 3.5vw, 32px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .result-block p {
+    font-size: 16px;
+    color: #9991a8;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* AUTHOR */
+  .author-block {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (max-width: 540px) { .author-block { grid-template-columns: 1fr; } }
+
+  .author-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+  }
+
+  .author-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .author-role {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .author-bio {
+    font-size: 15px;
+    color: #9991a8;
+    line-height: 1.7;
+  }
+
+  /* PRICING */
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 48px;
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .pricing-top-tag {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 6px 16px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .price-main {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .price-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  .pricing-includes {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pricing-includes li {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    color: #b0aabc;
+    line-height: 1.5;
+  }
+
+  .pricing-includes li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .btn-full {
+    width: 100%;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 18px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-full:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,240,67,0.3);
+  }
+
+  .telegram-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .faq-item {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .faq-item.open { border-color: rgba(200,240,67,0.2); }
+
+  .faq-q {
+    padding: 20px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-q .arr {
+    color: var(--accent);
+    font-size: 16px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .arr { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .faq-a-inner {
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: #8a8494;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 40px;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-inner">
+    <div class="tag">3-дневный мини-курс · в записи · Telegram</div>
+    <h1>Создавай<em>вирусные ролики</em>через ИИ</h1>
+    <p class="hero-sub">За 3 урока ты с нуля создашь первый ИИ-ролик — от идеи до готового видео. Без съёмок, монтажа и технических знаний.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn-main">Забрать курс за $50</a>
+      <div class="price-badge">$50 <span>доступ на 2 месяца</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="reveal">
+      <span class="stat-num">3</span>
+      <span class="stat-label">урока в записи,<br>смотри в удобное время</span>
+    </div>
+    <div class="reveal">
+      <span class="stat-num">$0</span>
+      <span class="stat-label">вложений в инструменты —<br>только бесплатные ИИ</span>
+    </div>
+    <div class="reveal">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">доступ к урокам<br>на 2 месяца</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-label">Знакомо?</div>
+    <h2>Хочешь делать ролики,<br>но не знаешь с чего начать</h2>
+    <ul class="pain-list">
+      <li><span class="icon">😮‍💨</span> Видишь крутые ИИ-ролики в ленте, но понятия не имеешь как они сделаны</li>
+      <li><span class="icon">💸</span> Не хочешь тратить деньги на дорогие программы и команду</li>
+      <li><span class="icon">📱</span> Нужен контент для своей ниши или inCruises, но снимать видео на камеру не вариант</li>
+      <li><span class="icon">⏰</span> Нет времени разбираться самостоятельно — нужна чёткая система без воды</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section style="padding-top: 0;">
+  <div class="section-inner reveal">
+    <div class="section-label">Для кого</div>
+    <h2>Этот курс для тебя, если ты...</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="who">Партнёр inCruises</div>
+        <p>Хочешь делать красивый контент для Instagram без съёмок и найма SMM-специалиста</p>
+      </div>
+      <div class="audience-card">
+        <div class="who">Эксперт / фрилансер</div>
+        <p>Хочешь продвигать свою нишу через вирусные ролики или предлагать эту услугу клиентам</p>
+      </div>
+      <div class="audience-card">
+        <div class="who">Предприниматель</div>
+        <p>Ищешь альтернативу дорогому таргету — органический трафик через цепляющий видеоконтент</p>
+      </div>
+      <div class="audience-card">
+        <div class="who">Полный новичок в ИИ</div>
+        <p>Никогда не работал с нейросетями — не страшно. Всё объясняется с нуля, шаг за шагом</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-inner reveal">
+    <div class="section-label">Программа</div>
+    <h2>3 урока — и ролик готов</h2>
+    <div class="program-days">
+
+      <div class="day-card open" onclick="toggleDay(this)">
+        <div class="day-header">
+          <span class="day-num">01</span>
+          <span class="day-title">Идея и сценарий: что снять, чтобы зашло</span>
+          <span class="day-arrow">▾</span>
+        </div>
+        <div class="day-body" style="max-height: 300px;">
+          <div class="day-body-inner">
+            <ul>
+              <li>Как находить идеи для роликов под любую нишу</li>
+              <li>Формула сценария, который цепляет с первой секунды</li>
+              <li>Промты для написания сценария через ИИ — быстро и без воды</li>
+              <li>Как адаптировать идею под свою аудиторию</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <span class="day-num">02</span>
+          <span class="day-title">Картинки: создаём Pixar-стиль через ИИ</span>
+          <span class="day-arrow">▾</span>
+        </div>
+        <div class="day-body">
+          <div class="day-body-inner">
+            <ul>
+              <li>Почему мультяшный Pixar-стиль работает лучше всего для вирусных роликов</li>
+              <li>Как бесплатно генерировать картинки в нужном стиле</li>
+              <li>Как создавать персонажей, которые узнаются и запоминаются</li>
+              <li>Типичные ошибки при генерации — и как их избежать</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-card" onclick="toggleDay(this)">
+        <div class="day-header">
+          <span class="day-num">03</span>
+          <span class="day-title">Видео: оживляем картинки и собираем ролик</span>
+          <span class="day-arrow">▾</span>
+        </div>
+        <div class="day-body">
+          <div class="day-body-inner">
+            <ul>
+              <li>Как оживить статичные картинки через ИИ</li>
+              <li>Добавляем озвучку через ИИ — быстро и без микрофона</li>
+              <li>Собираем финальный ролик в приложении</li>
+              <li>Итог: готовый ролик, который можно публиковать прямо сегодня</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section>
+  <div class="section-inner reveal">
+    <div class="section-label">Что входит</div>
+    <h2>Всё что нужно для старта</h2>
+    <div class="gets-grid">
+      <div class="get-item">
+        <span class="get-icon">🎬</span>
+        <div class="get-text">
+          <strong>3 урока в записи</strong>
+          <span>Смотришь когда удобно, возвращаешься сколько угодно раз</span>
+        </div>
+      </div>
+      <div class="get-item">
+        <span class="get-icon">💬</span>
+        <div class="get-text">
+          <strong>Обратная связь 1 месяц</strong>
+          <span>Задаёшь вопросы и получаешь ответы в Telegram</span>
+        </div>
+      </div>
+      <div class="get-item">
+        <span class="get-icon">🔓</span>
+        <div class="get-text">
+          <strong>Доступ на 2 месяца</strong>
+          <span>Пересматривай уроки в любое время в течение 2 месяцев</span>
+        </div>
+      </div>
+      <div class="get-item">
+        <span class="get-icon">💬</span>
+        <div class="get-text">
+          <strong>Обратная связь 1 месяц</strong>
+          <span>Задаёшь вопросы, скидываешь работы — получаешь ответы в Telegram</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section style="padding-top: 0;">
+  <div class="section-inner reveal">
+    <div class="result-block">
+      <h3>После курса у тебя будет<br>готовый ролик и система</h3>
+      <p>Ты сможешь делать ролики для себя, для своего бизнеса — или продавать эту услугу клиентам. Средний чек за один ролик на рынке — $60+</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-inner reveal">
+    <div class="section-label">Автор</div>
+    <div class="author-block">
+      <img class="author-avatar" src="data:image/jpeg;base64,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" alt="Елена Серикова">
+      <div>
+        <div class="author-name">Елена Серикова</div>
+        <div class="author-role">ИИ-контент, анимация, inCruises</div>
+        <p class="author-bio">Создаю ИИ-ролики и обучаю этому других. Работаю с анимационным контентом для разных ниш — от туризма до экспертных блогов. Знаю на практике, что работает в алгоритмах, а что нет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner reveal">
+    <div class="section-label">Стоимость</div>
+    <h2 style="text-align: center; margin-bottom: 36px;">Один платёж —<br>доступ на 2 месяца</h2>
+    <div class="pricing-card">
+      <div class="pricing-top-tag">ПОЛНЫЙ ДОСТУП</div>
+      <div class="price-main">$50</div>
+      <div class="price-desc">Единоразовый платёж.<br>Доступ к урокам на 2 месяца.</div>
+      <ul class="pricing-includes">
+        <li>3 урока в записи в Telegram</li>
+        <li>Обратная связь от автора — 1 месяц</li>
+        <li>Промты для сценариев под любую нишу</li>
+        <li>Доступ к урокам на 2 месяца</li>
+      </ul>
+      <a href="https://t.me/Lenchik_Se" class="btn-full" target="_blank">Написать в Telegram</a>
+      <div class="telegram-note">Напиши мне — обсудим оплату и сразу получишь доступ к урокам</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top: 0;">
+  <div class="section-inner reveal">
+    <div class="section-label">Частые вопросы</div>
+    <h2>Ответы</h2>
+    <div class="faq-list">
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Нужен ли опыт в ИИ или монтаже? <span class="arr">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Нет. Курс построен так, чтобы с нуля пройти весь путь от идеи до готового ролика. Никаких технических знаний не требуется.</div></div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Нужно ли платить за ИИ-инструменты? <span class="arr">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Нет. Мы используем только бесплатные инструменты. Никаких дополнительных вложений не потребуется.</div></div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Как проходит обучение? <span class="arr">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Все уроки в записи в Telegram. Смотришь в удобное время, в своём темпе. Есть чат для вопросов и обратной связи.</div></div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Работает ли это для моей ниши? <span class="arr">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Да. Система работает для любой ниши — туризм, экспертный блог, бизнес, личный бренд, inCruises. Ролики можно делать на любом языке.</div></div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Как долго будет доступ к урокам? <span class="arr">▾</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Доступ к урокам открыт на 2 месяца с момента оплаты. Обратная связь в Telegram — 1 месяц.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- TEAM OFFER -->
+<section style="background: linear-gradient(135deg, rgba(200,240,67,0.06) 0%, rgba(123,94,167,0.10) 100%); border-top: 1px solid rgba(200,240,67,0.2); border-bottom: 1px solid rgba(200,240,67,0.2);">
+  <div class="section-inner reveal">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+      <div>
+        <div class="section-label">Альтернатива</div>
+        <h2 style="margin-bottom: 20px;">Хочешь курс<br><em style="color:var(--accent); font-style:normal;">бесплатно?</em></h2>
+        <p style="font-size:15px; color:#9991a8; line-height:1.8; margin-bottom:24px;">
+          Если ты хочешь не просто научиться делать ролики, а построить своё дело — присоединяйся ко мне в команду.
+        </p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
+          <li style="display:flex; gap:12px; font-size:14px; color:#b0aabc; line-height:1.5;"><span style="color:var(--accent); font-weight:700; flex-shrink:0;">✓</span> Всё обучение — <strong style="color:var(--text);">бесплатно</strong></li>
+          <li style="display:flex; gap:12px; font-size:14px; color:#b0aabc; line-height:1.5;"><span style="color:var(--accent); font-weight:700; flex-shrink:0;">✓</span> Доступ к дополнительным ИИ-инструментам</li>
+          <li style="display:flex; gap:12px; font-size:14px; color:#b0aabc; line-height:1.5;"><span style="color:var(--accent); font-weight:700; flex-shrink:0;">✓</span> Моё личное сопровождение до результата</li>
+        </ul>
+        <a href="https://t.me/Lenchik_Se" class="btn-main" style="display:inline-block;">Узнать подробнее</a>
+      </div>
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:32px; text-align:center;">
+        <img src="data:image/jpeg;base64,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" style="width:100px; height:100px; border-radius:50%; object-fit:cover; object-position: center 20%; border:2px solid var(--border); margin-bottom:16px; display:block; margin-left:auto; margin-right:auto;" alt="Елена Серикова">
+        <div style="font-family:'Unbounded',sans-serif; font-size:15px; font-weight:700; margin-bottom:6px;">Елена Серикова</div>
+        <div style="font-size:13px; color:var(--accent); margin-bottom:16px;">Наставник · ИИ-контент</div>
+        <p style="font-size:13px; color:#7a7882; line-height:1.6;">Помогу выстроить систему с нуля и выйти на первый результат — вместе, не в одиночку</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding-top: 0; padding-bottom: 100px;">
+  <div class="section-inner reveal" style="text-align: center;">
+    <div class="divider" style="margin: 0 auto 40px;"></div>
+    <h2 style="margin-bottom: 20px;">Готова начать?</h2>
+    <p style="font-size: 16px; color: var(--muted); margin-bottom: 36px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.7;">Твой первый ИИ-ролик — уже после первого урока.</p>
+    <a href="#pricing" class="btn-main">Забрать курс за $50</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 · Все вопросы в Telegram</p>
+</footer>
+
+<script>
+  // Accordion days
+  function toggleDay(card) {
+    const body = card.querySelector('.day-body');
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.day-card').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.day-body').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      card.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  // FAQ
+  function toggleFaq(item) {
+    const ans = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Init first day open
+  const firstDay = document.querySelector('.day-card.open .day-body');
+  if (firstDay) firstDay.style.maxHeight = firstDay.scrollHeight + 'px';
+</script>
+</body>
+</html>
